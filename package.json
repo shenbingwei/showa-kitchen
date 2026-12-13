@@ -1,0 +1,15 @@
+{
+  "name": "showa-kitchen",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "昭和の台所｜日式昭和廚房 100 道家常與年節食譜全端網站（Node.js 22 + SQLite + PWA）",
+  "scripts": {
+    "start": "node server/src/index.mjs",
+    "dev": "node --watch server/src/index.mjs",
+    "test": "node server/tests/api.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

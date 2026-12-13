@@ -1,0 +1,27 @@
+{
+  "name": "昭和の台所｜昭和廚房食譜",
+  "short_name": "昭和の台所",
+  "description": "收錄 100 道台日韓泰家常與年節食譜，支援冰箱 Emoji 食材配菜、心情選菜、AI 問答與採買清單缺量計算。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#243E59",
+  "background_color": "#FAF7F0",
+  "lang": "zh-Hant-TW",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
