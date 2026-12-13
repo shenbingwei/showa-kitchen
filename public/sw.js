@@ -1,4 +1,4 @@
-const CACHE_NAME = 'showa-kitchen-v2';
+const CACHE_NAME = 'showa-kitchen-v3';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

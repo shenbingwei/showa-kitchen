@@ -118,6 +118,32 @@ export function createDatabase(dbPath = process.env.SHOWA_DB_PATH || DEFAULT_DB_
       db.exec('ROLLBACK');
       throw err;
     }
+  } else {
+    const syncBuiltIn = db.prepare(`
+      UPDATE recipes
+      SET image_url = ?, title = ?, description = ?, category = ?,
+          ingredients_json = ?, seasonings_json = ?, steps_json = ?
+      WHERE id = ? AND is_custom = 0 AND image_url NOT LIKE '/uploads/%'
+    `);
+    db.exec('BEGIN');
+    try {
+      for (const r of SEED_RECIPES) {
+        syncBuiltIn.run(
+          r.imageUrl,
+          r.title,
+          r.description,
+          r.category,
+          JSON.stringify(r.ingredients),
+          JSON.stringify(r.seasonings),
+          JSON.stringify(r.steps),
+          r.id
+        );
+      }
+      db.exec('COMMIT');
+    } catch (err) {
+      db.exec('ROLLBACK');
+      throw err;
+    }
   }
 
   // Seed Emoji pantry catalog if empty (pre-check a few universal staples for immediate UX clarity)

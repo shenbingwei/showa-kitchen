@@ -202,10 +202,12 @@ function runBuiltInAiChef(messages, allRecipes, pantryKeys) {
     id: c.recipe.id,
     title: c.recipe.title,
     cuisine: c.recipe.cuisine,
+    category: c.recipe.category,
     cookTime: c.recipe.cookTime,
     spiciness: c.recipe.spiciness,
     richness: c.recipe.richness,
     imageUrl: c.recipe.imageUrl,
+    ingredients: (c.recipe.ingredients || []).slice(0, 4),
     reason: c.reasons.slice(0, 2).join('・') || `${c.recipe.cuisine}${c.recipe.category}・${c.recipe.cookTime} 分鐘`,
   }));
 

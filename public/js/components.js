@@ -75,6 +75,117 @@ export function playTimerChime() {
   }
 }
 
+function renderTablewareSvg(category, accentColor) {
+  switch (category) {
+    case '暖胃湯品':
+      // Classic ceramic soup bowl with gentle steam wisps
+      return `
+        <svg viewBox="0 0 120 52" class="notebook-plate-svg" aria-hidden="true">
+          <path d="M44 8 C42 4, 46 2, 44 0 M60 7 C58 3, 62 1, 60 -1 M76 8 C74 4, 78 2, 76 0" stroke="${accentColor}" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.45"/>
+          <path d="M22 18 H98 C96 36, 82 44, 60 44 C38 44, 24 36, 22 18 Z" fill="#FFFDF9" stroke="${accentColor}" stroke-width="2"/>
+          <ellipse cx="60" cy="18" rx="38" ry="6.5" fill="#F3ECE0" stroke="${accentColor}" stroke-width="1.8"/>
+          <path d="M44 44 L47 49 H73 L76 44" fill="#FFFDF9" stroke="${accentColor}" stroke-width="1.8"/>
+        </svg>
+      `;
+    case '鍋物圍爐':
+      // Traditional Japanese donabe earthenware pot silhouette
+      return `
+        <svg viewBox="0 0 120 52" class="notebook-plate-svg" aria-hidden="true">
+          <path d="M18 22 C11 22, 11 31, 19 31 M102 22 C109 22, 109 31, 101 31" stroke="${accentColor}" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <path d="M20 20 H100 C99 39, 84 46, 60 46 C36 46, 21 39, 20 20 Z" fill="#FFFDF9" stroke="${accentColor}" stroke-width="2"/>
+          <ellipse cx="60" cy="20" rx="40" ry="7" fill="#F3ECE0" stroke="${accentColor}" stroke-width="1.8"/>
+          <path d="M30 28 H90" stroke="${accentColor}" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.45"/>
+        </svg>
+      `;
+    case '飯麵主食':
+      // Vintage blue-trimmed rice/noodle donburi bowl + wooden chopsticks
+      return `
+        <svg viewBox="0 0 120 52" class="notebook-plate-svg" aria-hidden="true">
+          <path d="M24 19 H96 C93 36, 80 43, 60 43 C40 43, 27 36, 24 19 Z" fill="#FFFDF9" stroke="${accentColor}" stroke-width="2"/>
+          <ellipse cx="60" cy="19" rx="36" ry="6.5" fill="#F3ECE0" stroke="${accentColor}" stroke-width="1.8"/>
+          <path d="M34 29 Q60 35 86 29" stroke="${accentColor}" stroke-width="1.4" fill="none" opacity="0.5"/>
+          <path d="M46 43 L48 48 H72 L74 43" fill="#FFFDF9" stroke="${accentColor}" stroke-width="1.8"/>
+          <line x1="84" y1="8" x2="112" y2="14" stroke="#9C7144" stroke-width="2" stroke-linecap="round"/>
+          <line x1="83" y1="12" x2="111" y2="19" stroke="#B5814C" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      `;
+    case '配菜涼拌':
+      // Delicate oval Showa kobachi ceramic side dish
+      return `
+        <svg viewBox="0 0 120 52" class="notebook-plate-svg" aria-hidden="true">
+          <ellipse cx="60" cy="30" rx="44" ry="15" fill="#FFFDF9" stroke="${accentColor}" stroke-width="2"/>
+          <ellipse cx="60" cy="29" rx="33" ry="9.5" fill="#F3ECE0" stroke="${accentColor}" stroke-width="1.2" opacity="0.75"/>
+        </svg>
+      `;
+    case '年節點心':
+      // Showa pedestal dessert plate
+      return `
+        <svg viewBox="0 0 120 52" class="notebook-plate-svg" aria-hidden="true">
+          <ellipse cx="60" cy="24" rx="42" ry="11" fill="#FFFDF9" stroke="${accentColor}" stroke-width="2"/>
+          <ellipse cx="60" cy="24" rx="31" ry="6.5" fill="#F3ECE0" stroke="${accentColor}" stroke-width="1.2" opacity="0.7"/>
+          <path d="M52 35 L46 46 H74 L68 35" fill="#FFFDF9" stroke="${accentColor}" stroke-width="1.8"/>
+        </svg>
+      `;
+    default:
+      // Classic navy-rimmed Showa ceramic main dinner plate
+      return `
+        <svg viewBox="0 0 120 52" class="notebook-plate-svg" aria-hidden="true">
+          <ellipse cx="60" cy="29" rx="48" ry="16" fill="#FFFDF9" stroke="${accentColor}" stroke-width="2"/>
+          <ellipse cx="60" cy="29" rx="39" ry="11.5" fill="none" stroke="${accentColor}" stroke-width="1.1" opacity="0.5"/>
+          <ellipse cx="60" cy="29" rx="33" ry="9" fill="#F5EFE3"/>
+        </svg>
+      `;
+  }
+}
+
+export function renderDishVisual(recipe, options = {}) {
+  const { compact = false } = options;
+  if (recipe.imageUrl) {
+    return `<img src="${esc(recipe.imageUrl)}" alt="${esc(recipe.title)}" loading="lazy" />`;
+  }
+
+  const themeMap = {
+    台式: { cls: 'theme-tw', stamp: '台味', accent: '#243E59' },
+    日式: { cls: 'theme-jp', stamp: '和食', accent: '#243E59' },
+    韓式: { cls: 'theme-kr', stamp: '韓風', accent: '#A64633' },
+    泰式: { cls: 'theme-th', stamp: '南洋', accent: '#3B665D' },
+  };
+  const theme = themeMap[recipe.cuisine] || themeMap['台式'];
+  const ings = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
+  const top3 = ings.slice(0, 3);
+  const emojisHtml = top3
+    .map((i, idx) => `<span class="notebook-emoji-item pos-${idx}" title="${esc(i.name)}">${i.emoji || '🥘'}</span>`)
+    .join('');
+
+  if (compact) {
+    return `
+      <div class="showa-notebook-dish compact ${theme.cls}" aria-label="${esc(recipe.title)} 料理手帳插畫">
+        <div class="notebook-emojis">${emojisHtml || '<span>🥘</span>'}</div>
+        <span class="notebook-mini-stamp">${theme.stamp}</span>
+      </div>
+    `;
+  }
+
+  const ingLabels = top3
+    .map((i) => i.name.split('／')[0])
+    .filter(Boolean)
+    .join(' ・ ');
+
+  return `
+    <div class="showa-notebook-dish ${theme.cls}" aria-label="${esc(recipe.title)} 昭和料理手帳卡">
+      <div class="notebook-dish-top">
+        <span class="notebook-cat-label">${esc(recipe.category || '家常料理')}</span>
+        <span class="notebook-stamp">${theme.stamp}</span>
+      </div>
+      <div class="notebook-dish-stage">
+        <div class="notebook-emojis">${emojisHtml || '<span>🥘</span>'}</div>
+        ${renderTablewareSvg(recipe.category, theme.accent)}
+      </div>
+      <div class="notebook-ing-strip">${esc(ingLabels || recipe.title)}</div>
+    </div>
+  `;
+}
+
 export function renderRecipeCard(recipe, extra = {}) {
   const { matchInfo = null } = extra;
   const spicyClass = recipe.spiciness === '不辣' ? 'tag-mild' : 'tag-spicy';
@@ -106,7 +217,7 @@ export function renderRecipeCard(recipe, extra = {}) {
           >${recipe.isFavorite ? '♥' : '♡'}</button>
         </div>
         <div class="recipe-card-photo" data-open-recipe="${esc(recipe.id)}">
-          <img src="${esc(recipe.imageUrl)}" alt="${esc(recipe.title)}" loading="lazy" />
+          ${renderDishVisual(recipe)}
           ${matchBadge}
         </div>
         <div class="tag-row">

@@ -188,7 +188,7 @@ export const TAIWANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['下班快手', '清爽無負擔', '懷舊古早味'],
     holidayTags: ['dragon_boat'],
-    imageUrl: '/images/dishes/tw-home-dishes.jpg',
+    imageUrl: '',
     ingredients: [
       ing('pork_belly', 250, 'g'),
       ing('garlic', 5, '瓣'),
@@ -222,7 +222,7 @@ export const TAIWANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['下班快手', '清爽無負擔', '開胃下飯'],
     holidayTags: [],
-    imageUrl: '/images/dishes/tw-stirfry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('clams', 400, 'g'),
       ing('garlic', 4, '瓣'),
@@ -255,7 +255,7 @@ export const TAIWANESE_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['懷舊古早味', '開胃下飯', '下班快手'],
     holidayTags: [],
-    imageUrl: '/images/dishes/tw-braised-rice.jpg',
+    imageUrl: '',
     ingredients: [
       ing('ground_pork', 300, 'g'),
       ing('preserved_radish', 70, 'g'),
@@ -288,7 +288,7 @@ export const TAIWANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['懷舊古早味', '暖胃湯品', '清爽無負擔'],
     holidayTags: ['spring_festival'],
-    imageUrl: '/images/dishes/tw-festive.jpg',
+    imageUrl: '',
     ingredients: [
       ing('napa_cabbage', 500, 'g'),
       ing('shiitake', 60, 'g'),
@@ -324,7 +324,7 @@ export const TAIWANESE_RECIPES = [
     richness: '適中',
     moodTags: ['下班快手', '開胃下飯', '懷舊古早味'],
     holidayTags: [],
-    imageUrl: '/images/dishes/tw-home-dishes.jpg',
+    imageUrl: '',
     ingredients: [
       ing('bitter_melon', 250, 'g'),
       ing('salted_egg', 2, '顆'),
@@ -356,7 +356,7 @@ export const TAIWANESE_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['開胃下飯', '微辣過癮', '下班快手'],
     holidayTags: [],
-    imageUrl: '/images/dishes/tw-stirfry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('chicken_thigh', 300, 'g'),
       ing('peanut', 50, 'g'),
@@ -392,7 +392,7 @@ export const TAIWANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['下班快手', '清爽無負擔', '一個人吃'],
     holidayTags: [],
-    imageUrl: '/images/dishes/tw-home-dishes.jpg',
+    imageUrl: '',
     ingredients: [
       ing('tomato', 2, '顆'),
       ing('egg', 3, '顆'),
@@ -424,7 +424,7 @@ export const TAIWANESE_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['下班快手', '開胃下飯'],
     holidayTags: [],
-    imageUrl: '/images/dishes/tw-stirfry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('beef_slices', 250, 'g'),
       ing('scallion', 5, '支'),
@@ -457,7 +457,7 @@ export const TAIWANESE_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['下班快手', '開胃下飯', '懷舊古早味'],
     holidayTags: [],
-    imageUrl: '/images/dishes/tw-stirfry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('lamb_slices', 200, 'g'),
       ing('water_spinach', 250, 'g'),
@@ -490,7 +490,7 @@ export const TAIWANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['下班快手', '清爽無負擔', '一個人吃'],
     holidayTags: ['dragon_boat'],
-    imageUrl: '/images/dishes/tw-home-dishes.jpg',
+    imageUrl: '',
     ingredients: [
       ing('tofu', 1, '盒'),
       ing('century_egg', 2, '顆'),
@@ -519,7 +519,7 @@ export const TAIWANESE_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['週末慢慢燉', '聚餐宴客', '懷舊古早味'],
     holidayTags: ['spring_festival'],
-    imageUrl: '/images/dishes/tw-braised-rice.jpg',
+    imageUrl: '',
     ingredients: [
       ing('pork_belly', 600, 'g'),
       ing('preserved_radish', 120, 'g'),
@@ -552,7 +552,7 @@ export const TAIWANESE_RECIPES = [
     richness: '適中',
     moodTags: ['懷舊古早味', '開胃下飯'],
     holidayTags: ['qingming'],
-    imageUrl: '/images/dishes/tw-braised-rice.jpg',
+    imageUrl: '',
     ingredients: [
       ing('dried_tofu', 250, 'g'),
       ing('egg', 4, '顆'),
@@ -587,7 +587,7 @@ export const TAIWANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['暖胃湯品', '清爽無負擔', '週末慢慢燉'],
     holidayTags: ['winter_solstice'],
-    imageUrl: '/images/dishes/tw-comfort-soup.jpg',
+    imageUrl: '',
     ingredients: [
       ing('pork_ribs', 400, 'g'),
       ing('herbs_pack', 1, '包'),
@@ -616,7 +616,7 @@ export const TAIWANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['暖胃湯品', '清爽無負擔', '懷舊古早味'],
     holidayTags: ['dragon_boat'],
-    imageUrl: '/images/dishes/tw-comfort-soup.jpg',
+    imageUrl: '',
     ingredients: [
       ing('chicken_bone_in', 500, 'g'),
       ing('bitter_melon', 300, 'g'),
@@ -647,7 +647,7 @@ export const TAIWANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['下班快手', '暖胃湯品', '清爽無負擔'],
     holidayTags: ['dragon_boat'],
-    imageUrl: '/images/dishes/tw-comfort-soup.jpg',
+    imageUrl: '',
     ingredients: [
       ing('winter_melon', 350, 'g'),
       ing('clams', 300, 'g'),
@@ -678,7 +678,7 @@ export const TAIWANESE_RECIPES = [
     richness: '適中',
     moodTags: ['暖胃湯品', '微辣過癮'],
     holidayTags: ['winter_solstice'],
-    imageUrl: '/images/dishes/tw-comfort-soup.jpg',
+    imageUrl: '',
     ingredients: [
       ing('chicken_bone_in', 450, 'g'),
       ing('peeled_chili', 80, 'g'),
@@ -708,7 +708,7 @@ export const TAIWANESE_RECIPES = [
     richness: '適中',
     moodTags: ['下班快手', '懷舊古早味', '一個人吃'],
     holidayTags: [],
-    imageUrl: '/images/dishes/tw-noodle-soup.jpg',
+    imageUrl: '',
     ingredients: [
       ing('noodles', 200, 'g'),
       ing('ground_pork', 120, 'g'),
@@ -742,7 +742,7 @@ export const TAIWANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['下班快手', '一個人吃', '懷舊古早味'],
     holidayTags: ['winter_solstice'],
-    imageUrl: '/images/dishes/tw-noodle-soup.jpg',
+    imageUrl: '',
     ingredients: [
       ing('noodles', 160, 'g'),
       ing('ginger', 20, 'g'),
@@ -773,7 +773,7 @@ export const TAIWANESE_RECIPES = [
     richness: '適中',
     moodTags: ['懷舊古早味', '聚餐宴客'],
     holidayTags: ['qingming', 'mid_autumn'],
-    imageUrl: '/images/dishes/tw-noodle-soup.jpg',
+    imageUrl: '',
     ingredients: [
       ing('rice_noodles', 200, 'g'),
       ing('cabbage', 200, 'g'),
@@ -809,7 +809,7 @@ export const TAIWANESE_RECIPES = [
     richness: '適中',
     moodTags: ['懷舊古早味', '下班快手'],
     holidayTags: [],
-    imageUrl: '/images/dishes/tw-home-dishes.jpg',
+    imageUrl: '',
     ingredients: [
       ing('oyster', 200, 'g'),
       ing('egg', 2, '顆'),
@@ -843,7 +843,7 @@ export const TAIWANESE_RECIPES = [
     richness: '適中',
     moodTags: ['懷舊古早味', '下班快手'],
     holidayTags: ['spring_festival'],
-    imageUrl: '/images/dishes/tw-home-dishes.jpg',
+    imageUrl: '',
     ingredients: [
       ing('daikon', 400, 'g'),
       ing('flour', 150, 'g'),
@@ -875,7 +875,7 @@ export const TAIWANESE_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['懷舊古早味', '聚餐宴客', '週末慢慢燉'],
     holidayTags: ['dragon_boat'],
-    imageUrl: '/images/dishes/tw-festive.jpg',
+    imageUrl: '',
     ingredients: [
       ing('glutinous_rice', 400, 'g'),
       ing('pork_belly', 250, 'g'),
@@ -946,7 +946,7 @@ export const TAIWANESE_RECIPES = [
     richness: '適中',
     moodTags: ['聚餐宴客', '開胃下飯'],
     holidayTags: ['spring_festival', 'new_year'],
-    imageUrl: '/images/dishes/tw-braised-rice.jpg',
+    imageUrl: '',
     ingredients: [
       ing('rice', 2, '杯'),
       ing('mullet_roe', 80, 'g'),
@@ -979,7 +979,7 @@ export const TAIWANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['暖胃湯品', '清爽無負擔', '聚餐宴客'],
     holidayTags: ['spring_festival'],
-    imageUrl: '/images/dishes/tw-comfort-soup.jpg',
+    imageUrl: '',
     ingredients: [
       ing('mustard_greens', 400, 'g'),
       ing('chicken_bone_in', 450, 'g'),
@@ -1009,7 +1009,7 @@ export const TAIWANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['暖胃湯品', '下班快手', '懷舊古早味'],
     holidayTags: ['winter_solstice', 'lantern'],
-    imageUrl: '/images/dishes/tw-festive.jpg',
+    imageUrl: '',
     ingredients: [
       ing('tangyuan', 10, '顆'),
       ing('ginger', 25, 'g'),
@@ -1035,7 +1035,7 @@ export const TAIWANESE_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['聚餐宴客', '開胃下飯'],
     holidayTags: ['mid_autumn', 'qingming'],
-    imageUrl: '/images/dishes/tw-stirfry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('pork_slices', 350, 'g'),
       ing('scallion', 4, '支'),

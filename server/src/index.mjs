@@ -225,11 +225,27 @@ export function createAppServer(db) {
           JSON.stringify(ingredients),
           JSON.stringify(seasonings),
           JSON.stringify(steps),
-          body.imageUrl || '/images/dishes/tw-home-dishes.jpg'
+          body.imageUrl || ''
         );
 
         const created = hydrateRecipe(db.prepare('SELECT * FROM recipes WHERE id = ?').get(id));
         return sendJson(res, 201, { recipe: created });
+      }
+
+      // Single recipe image update (upload or reset to default Showa card / original photo)
+      const recipeImgMatch = pathname.match(/^\/api\/recipes\/([^/]+)\/image$/);
+      if (recipeImgMatch && method === 'PUT') {
+        const recipeId = recipeImgMatch[1];
+        const exists = db.prepare('SELECT id FROM recipes WHERE id = ?').get(recipeId);
+        if (!exists) return sendJson(res, 404, { error: '找不到此食譜' });
+        const body = await readJsonBody(req);
+        const imageUrl = String(body.imageUrl ?? '').trim();
+        db.prepare('UPDATE recipes SET image_url = ? WHERE id = ?').run(imageUrl, recipeId);
+        const updated = hydrateRecipe(
+          db.prepare('SELECT * FROM recipes WHERE id = ?').get(recipeId),
+          db.prepare('SELECT * FROM favorites_notes WHERE recipe_id = ?').get(recipeId)
+        );
+        return sendJson(res, 200, { recipe: updated });
       }
 
       // Single recipe GET / DELETE / favorite-note

@@ -5,6 +5,7 @@ import {
   scaleAmountLabel,
   formatTimerClock,
   playTimerChime,
+  renderDishVisual,
   renderRecipeCard,
 } from './components.js';
 import { generateShowaShoppingCardBlob } from './shopping-card.js';
@@ -178,7 +179,7 @@ function createEmptyCustomForm() {
     spiciness: '不辣',
     richness: '適中',
     moodTags: ['懷舊古早味'],
-    imageUrl: '/images/dishes/tw-home-dishes.jpg',
+    imageUrl: '',
     uploading: false,
     ingredients: [
       { name: '雞蛋', emoji: '🥚', amount: 2, unit: '顆' },
@@ -660,7 +661,7 @@ function renderAiView() {
                     .map(
                       (rec) => `
                     <div class="chat-rec-card">
-                      <img src="${esc(rec.imageUrl)}" alt="${esc(rec.title)}" />
+                      ${renderDishVisual(rec, { compact: true })}
                       <div style="flex:1; min-width:0;">
                         <div style="font-weight:700; font-size:0.9rem; color:var(--ink-primary);">${esc(rec.title)}</div>
                         <div style="font-size:0.76rem; color:var(--ink-secondary); margin:2px 0 6px;">${esc(rec.reason)}</div>
@@ -943,8 +944,21 @@ function renderRecipeDetailModal() {
         <button type="button" class="modal-close-btn" data-action="close-detail" aria-label="關閉">✕</button>
         <div class="modal-body">
           <div class="detail-hero">
-            <div class="detail-photo">
-              <img src="${esc(r.imageUrl)}" alt="${esc(r.title)}" />
+            <div>
+              <div class="detail-photo">
+                ${renderDishVisual(r)}
+              </div>
+              <div class="detail-photo-upload-bar">
+                <label class="upload-photo-label" for="detail-photo-input">
+                  📷 ${r.imageUrl ? '更換實拍照片' : '上傳這道菜的實拍照片'}
+                </label>
+                <input id="detail-photo-input" type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" />
+                ${
+                  r.imageUrl && r.imageUrl.startsWith('/uploads/')
+                    ? `<button type="button" data-action="reset-detail-photo" style="background:none; border:none; color:var(--ink-secondary); text-decoration:underline; font-size:0.78rem;">還原預設</button>`
+                    : ''
+                }
+              </div>
             </div>
             <div>
               <div class="tag-row" style="margin-bottom:8px;">
@@ -1139,9 +1153,13 @@ function renderCustomRecipeModal() {
                 </div>
               </div>
               <div class="form-field">
-                <label>上傳料理照片（支援 JPG / PNG / WEBP）</label>
+                <label>上傳料理照片（選填，未上傳將自動生成專屬昭和手帳卡）</label>
                 <div style="display:flex; align-items:center; gap:10px;">
-                  <img src="${esc(f.imageUrl)}" alt="預覽圖" style="width:60px; height:45px; object-fit:cover; border-radius:4px; border:1px solid var(--border-soft);" />
+                  ${
+                    f.imageUrl
+                      ? `<img src="${esc(f.imageUrl)}" alt="預覽圖" style="width:72px; height:56px; object-fit:cover; border-radius:4px; border:1px solid var(--border-soft);" />`
+                      : renderDishVisual(f, { compact: true })
+                  }
                   <input id="custom-photo-input" type="file" accept="image/png,image/jpeg,image/webp" style="flex:1; font-size:0.82rem;" />
                 </div>
               </div>
@@ -1807,6 +1825,17 @@ document.addEventListener('click', async (e) => {
       showToast('✓ 已儲存您的自家料理筆記');
       break;
     }
+    case 'reset-detail-photo': {
+      const r = state.activeRecipe;
+      if (!r) break;
+      const res = await api.updateRecipeImage(r.id, '');
+      r.imageUrl = res.recipe.imageUrl;
+      const idx = state.recipes.findIndex((x) => x.id === r.id);
+      if (idx !== -1) state.recipes[idx].imageUrl = res.recipe.imageUrl;
+      showToast('✓ 已還原為昭和料理手帳卡');
+      render();
+      break;
+    }
     case 'open-custom-modal':
       state.customForm = createEmptyCustomForm();
       state.customModalOpen = true;
@@ -1872,6 +1901,25 @@ document.addEventListener('change', async (e) => {
     await api.updateMenuItem(Number(t.dataset.menuSlotId), { mealSlot: t.value });
     await refreshMenuAndShopping();
     render();
+  } else if (t.id === 'detail-photo-input' && t.files?.[0] && state.activeRecipe) {
+    const file = t.files[0];
+    const recipeId = state.activeRecipe.id;
+    const reader = new FileReader();
+    showToast('正在上傳實拍照片⋯');
+    reader.onload = async () => {
+      try {
+        const up = await api.uploadImage(reader.result, file.name);
+        const updated = await api.updateRecipeImage(recipeId, up.url);
+        if (state.activeRecipe?.id === recipeId) state.activeRecipe.imageUrl = updated.recipe.imageUrl;
+        const idx = state.recipes.findIndex((x) => x.id === recipeId);
+        if (idx !== -1) state.recipes[idx].imageUrl = updated.recipe.imageUrl;
+        showToast('✓ 已更新這道食譜的專屬實拍照片！');
+        render();
+      } catch (err) {
+        showToast(`照片上傳失敗：${err.message}`);
+      }
+    };
+    reader.readAsDataURL(file);
   } else if (t.id === 'custom-photo-input' && t.files?.[0]) {
     const file = t.files[0];
     const reader = new FileReader();

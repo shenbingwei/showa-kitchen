@@ -35,15 +35,25 @@ async function runTests() {
     assert.equal(allRes.body.total, 100, 'Should seed exactly 100 recipes');
 
     const counts = { 台式: 0, 日式: 0, 韓式: 0, 泰式: 0 };
+    const usedPhotos = new Set();
+    let notebookCardCount = 0;
     for (const r of allRes.body.recipes) {
       counts[r.cuisine] = (counts[r.cuisine] || 0) + 1;
       assert.ok(r.ingredients.length > 0, `${r.id} must have ingredients`);
       assert.ok(r.steps.length > 0, `${r.id} must have steps`);
-      const imgDiskPath = path.join(PUBLIC_DIR, r.imageUrl.replace(/^\//, ''));
-      assert.ok(fs.existsSync(imgDiskPath), `Dish image missing for ${r.id}: ${r.imageUrl}`);
+      if (r.imageUrl) {
+        assert.ok(!usedPhotos.has(r.imageUrl), `Duplicate reused photo detected on ${r.id}: ${r.imageUrl}`);
+        usedPhotos.add(r.imageUrl);
+        const imgDiskPath = path.join(PUBLIC_DIR, r.imageUrl.replace(/^\//, ''));
+        assert.ok(fs.existsSync(imgDiskPath), `Dish image missing for ${r.id}: ${r.imageUrl}`);
+      } else {
+        notebookCardCount++;
+      }
     }
     assert.deepEqual(counts, { 台式: 32, 日式: 28, 韓式: 20, 泰式: 20 });
-    console.log('✓ 1. 100 recipes seeded with valid cuisine split (32/28/20/20) and 100% valid local images');
+    assert.equal(usedPhotos.size, 18, 'Exactly 18 unique verified real photos');
+    assert.equal(notebookCardCount, 82, 'Exactly 82 dishes use bespoke Showa notebook cards');
+    console.log('✓ 1. 100 recipes verified: 18 unique exact-match photos (0 duplicates) + 82 bespoke Showa notebook cards');
 
     // 2. Verify Mood/Cuisine/Spiciness/Richness filtering (e.g. 泰式 + 不辣 + 清淡)
     const mildThai = await getJson('/api/recipes?cuisine=泰式&spiciness=不辣&richness=清淡');

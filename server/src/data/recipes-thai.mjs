@@ -51,7 +51,7 @@ export const THAI_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['開胃下飯', '微辣過癮', '下班快手'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-donburi-curry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('chicken_thigh', 350, 'g'),
       ing('eggplant', 1, '根'),
@@ -84,7 +84,7 @@ export const THAI_RECIPES = [
     richness: '適中',
     moodTags: ['暖胃湯品', '微辣過癮', '開胃下飯'],
     holidayTags: [],
-    imageUrl: '/images/dishes/kr-stew.jpg',
+    imageUrl: '',
     ingredients: [
       ing('shrimp', 280, 'g'),
       ing('shiitake', 100, 'g'),
@@ -118,7 +118,7 @@ export const THAI_RECIPES = [
     richness: '清淡',
     moodTags: ['清爽無負擔', '下班快手', '聚餐宴客'],
     holidayTags: ['spring_festival'],
-    imageUrl: '/images/dishes/tw-home-dishes.jpg',
+    imageUrl: '',
     ingredients: [
       ing('sea_bass', 400, 'g'),
       ing('lemon', 1.5, '顆'),
@@ -150,7 +150,7 @@ export const THAI_RECIPES = [
     richness: '清淡',
     moodTags: ['下班快手', '清爽無負擔', '開胃下飯'],
     holidayTags: ['dragon_boat'],
-    imageUrl: '/images/dishes/th-basil-rice.jpg',
+    imageUrl: '',
     ingredients: [
       ing('green_papaya', 250, 'g'),
       ing('carrot', 0.25, '根'),
@@ -183,7 +183,7 @@ export const THAI_RECIPES = [
     richness: '適中',
     moodTags: ['下班快手', '開胃下飯', '一個人吃'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-yoshoku.jpg',
+    imageUrl: '',
     ingredients: [
       ing('rice_noodles', 180, 'g'),
       ing('shrimp', 150, 'g'),
@@ -220,7 +220,7 @@ export const THAI_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['開胃下飯', '微辣過癮', '聚餐宴客'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-grilled-fry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('chicken_thigh', 350, 'g'),
       ing('cabbage', 150, 'g'),
@@ -254,7 +254,7 @@ export const THAI_RECIPES = [
     richness: '清淡',
     moodTags: ['暖胃湯品', '清爽無負擔', '下班快手'],
     holidayTags: [],
-    imageUrl: '/images/dishes/tw-comfort-soup.jpg',
+    imageUrl: '',
     ingredients: [
       ing('chicken_thigh', 280, 'g'),
       ing('coconut_milk', 300, 'ml'),
@@ -287,7 +287,7 @@ export const THAI_RECIPES = [
     richness: '適中',
     moodTags: ['聚餐宴客', '懷舊古早味'],
     holidayTags: ['spring_festival'],
-    imageUrl: '/images/dishes/jp-croquette.jpg',
+    imageUrl: '',
     ingredients: [
       ing('shrimp', 300, 'g'),
       ing('spring_roll_skin', 4, '張'),
@@ -320,7 +320,7 @@ export const THAI_RECIPES = [
     richness: '清淡',
     moodTags: ['下班快手', '清爽無負擔', '微辣過癮'],
     holidayTags: ['dragon_boat'],
-    imageUrl: '/images/dishes/th-basil-rice.jpg',
+    imageUrl: '',
     ingredients: [
       ing('shrimp', 150, 'g'),
       ing('squid', 150, 'g'),
@@ -353,7 +353,7 @@ export const THAI_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['開胃下飯', '下班快手', '聚餐宴客'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-donburi-curry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('shrimp', 250, 'g'),
       ing('egg', 3, '顆'),
@@ -387,7 +387,7 @@ export const THAI_RECIPES = [
     richness: '適中',
     moodTags: ['開胃下飯', '清爽無負擔'],
     holidayTags: ['mid_autumn'],
-    imageUrl: '/images/dishes/jp-grilled-fry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('chicken_thigh', 350, 'g'),
       ing('lemongrass', 20, 'g'),
@@ -419,7 +419,7 @@ export const THAI_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['下班快手', '開胃下飯', '微辣過癮'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-donburi-curry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('pork_slices', 280, 'g'),
       ing('eggplant', 1, '根'),
@@ -450,7 +450,7 @@ export const THAI_RECIPES = [
     richness: '適中',
     moodTags: ['下班快手', '開胃下飯'],
     holidayTags: [],
-    imageUrl: '/images/dishes/tw-stirfry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('water_spinach', 280, 'g'),
       ing('garlic', 4, '瓣'),
@@ -480,7 +480,7 @@ export const THAI_RECIPES = [
     richness: '適中',
     moodTags: ['下班快手', '清爽無負擔', '聚餐宴客'],
     holidayTags: [],
-    imageUrl: '/images/dishes/th-basil-rice.jpg',
+    imageUrl: '',
     ingredients: [
       ing('rice', 2, '杯'),
       ing('shrimp', 140, 'g'),
@@ -514,7 +514,7 @@ export const THAI_RECIPES = [
     richness: '清淡',
     moodTags: ['下班快手', '清爽無負擔', '一個人吃'],
     holidayTags: [],
-    imageUrl: '/images/dishes/th-basil-rice.jpg',
+    imageUrl: '',
     ingredients: [
       ing('tofu', 1, '盒'),
       ing('tomato', 1, '顆'),
@@ -546,7 +546,7 @@ export const THAI_RECIPES = [
     richness: '清淡',
     moodTags: ['下班快手', '清爽無負擔', '微辣過癮'],
     holidayTags: ['dragon_boat'],
-    imageUrl: '/images/dishes/th-basil-rice.jpg',
+    imageUrl: '',
     ingredients: [
       ing('beef_slices', 200, 'g'),
       ing('lettuce', 100, 'g'),
@@ -579,7 +579,7 @@ export const THAI_RECIPES = [
     richness: '適中',
     moodTags: ['聚餐宴客', '開胃下飯'],
     holidayTags: ['mid_autumn'],
-    imageUrl: '/images/dishes/jp-grilled-fry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('pork_belly', 350, 'g'),
       ing('garlic', 3, '瓣'),
@@ -610,7 +610,7 @@ export const THAI_RECIPES = [
     richness: '清淡',
     moodTags: ['下班快手', '暖胃湯品', '清爽無負擔', '一個人吃'],
     holidayTags: [],
-    imageUrl: '/images/dishes/tw-comfort-soup.jpg',
+    imageUrl: '',
     ingredients: [
       ing('ground_pork', 150, 'g'),
       ing('napa_cabbage', 180, 'g'),
@@ -643,7 +643,7 @@ export const THAI_RECIPES = [
     richness: '清淡',
     moodTags: ['清爽無負擔', '聚餐宴客'],
     holidayTags: ['dragon_boat'],
-    imageUrl: '/images/dishes/dessert-pudding.jpg',
+    imageUrl: '',
     ingredients: [
       ing('glutinous_rice', 250, 'g'),
       ing('mango', 2, '顆'),

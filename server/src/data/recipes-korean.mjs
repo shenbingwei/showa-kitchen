@@ -49,7 +49,7 @@ export const KOREAN_RECIPES = [
     richness: '適中',
     moodTags: ['開胃下飯', '清爽無負擔', '微辣過癮'],
     holidayTags: [],
-    imageUrl: '/images/dishes/tw-braised-rice.jpg',
+    imageUrl: '',
     ingredients: [
       ing('rice', 2, '杯'),
       ing('beef_slices', 150, 'g'),
@@ -84,7 +84,7 @@ export const KOREAN_RECIPES = [
     richness: '適中',
     moodTags: ['聚餐宴客', '下班快手'],
     holidayTags: ['spring_festival'],
-    imageUrl: '/images/dishes/tw-home-dishes.jpg',
+    imageUrl: '',
     ingredients: [
       ing('shrimp', 120, 'g'),
       ing('squid', 120, 'g'),
@@ -120,7 +120,7 @@ export const KOREAN_RECIPES = [
     richness: '清淡',
     moodTags: ['清爽無負擔', '聚餐宴客'],
     holidayTags: ['spring_festival', 'mid_autumn'],
-    imageUrl: '/images/dishes/jp-yoshoku.jpg',
+    imageUrl: '',
     ingredients: [
       ing('glass_noodles', 180, 'g'),
       ing('beef_slices', 120, 'g'),
@@ -155,7 +155,7 @@ export const KOREAN_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['聚餐宴客', '暖胃湯品', '微辣過癮'],
     holidayTags: ['new_year', 'winter_solstice'],
-    imageUrl: '/images/dishes/kr-stew.jpg',
+    imageUrl: '',
     ingredients: [
       ing('kimchi', 150, 'g'),
       ing('luncheon_meat', 150, 'g'),
@@ -191,7 +191,7 @@ export const KOREAN_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['下班快手', '微辣過癮', '一個人吃'],
     holidayTags: [],
-    imageUrl: '/images/dishes/kr-stew.jpg',
+    imageUrl: '',
     ingredients: [
       ing('rice_cake', 250, 'g'),
       ing('oden_set', 100, 'g'),
@@ -225,7 +225,7 @@ export const KOREAN_RECIPES = [
     richness: '清淡',
     moodTags: ['暖胃湯品', '清爽無負擔', '週末慢慢燉'],
     holidayTags: ['winter_solstice', 'dragon_boat'],
-    imageUrl: '/images/dishes/tw-comfort-soup.jpg',
+    imageUrl: '',
     ingredients: [
       ing('chicken_bone_in', 550, 'g'),
       ing('glutinous_rice', 80, 'g'),
@@ -258,7 +258,7 @@ export const KOREAN_RECIPES = [
     richness: '適中',
     moodTags: ['暖胃湯品', '下班快手', '清爽無負擔'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-miso-soup.jpg',
+    imageUrl: '',
     ingredients: [
       ing('tofu', 0.5, '盒'),
       ing('potato', 1, '顆'),
@@ -290,7 +290,7 @@ export const KOREAN_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['聚餐宴客', '開胃下飯', '下班快手'],
     holidayTags: ['mid_autumn'],
-    imageUrl: '/images/dishes/tw-stirfry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('pork_belly', 400, 'g'),
       ing('lettuce', 150, 'g'),
@@ -324,7 +324,7 @@ export const KOREAN_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['聚餐宴客', '微辣過癮', '開胃下飯'],
     holidayTags: ['new_year'],
-    imageUrl: '/images/dishes/kr-stew.jpg',
+    imageUrl: '',
     ingredients: [
       ing('chicken_thigh', 350, 'g'),
       ing('cabbage', 200, 'g'),
@@ -359,7 +359,7 @@ export const KOREAN_RECIPES = [
     richness: '清淡',
     moodTags: ['暖胃湯品', '清爽無負擔', '下班快手'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-miso-soup.jpg',
+    imageUrl: '',
     ingredients: [
       ing('beef_slices', 180, 'g'),
       ing('seaweed', 25, 'g'),
@@ -389,7 +389,7 @@ export const KOREAN_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['開胃下飯', '下班快手', '一個人吃'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-soup-side.jpg',
+    imageUrl: '',
     ingredients: [
       ing('egg', 6, '顆'),
       ing('onion', 0.25, '顆'),
@@ -422,7 +422,7 @@ export const KOREAN_RECIPES = [
     richness: '清淡',
     moodTags: ['下班快手', '清爽無負擔', '暖胃湯品'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-soup-side.jpg',
+    imageUrl: '',
     ingredients: [
       ing('egg', 4, '顆'),
       ing('scallion', 2, '支'),
@@ -452,7 +452,7 @@ export const KOREAN_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['開胃下飯', '微辣過癮', '週末慢慢燉'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-stew.jpg',
+    imageUrl: '',
     ingredients: [
       ing('chicken_bone_in', 500, 'g'),
       ing('potato', 2, '顆'),
@@ -486,7 +486,7 @@ export const KOREAN_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['聚餐宴客', '微辣過癮'],
     holidayTags: ['new_year'],
-    imageUrl: '/images/dishes/jp-grilled-fry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('chicken_thigh', 400, 'g'),
       ing('garlic', 3, '瓣'),
@@ -519,7 +519,7 @@ export const KOREAN_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['下班快手', '開胃下飯', '微辣過癮', '一個人吃'],
     holidayTags: [],
-    imageUrl: '/images/dishes/tw-stirfry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('pork_belly', 250, 'g'),
       ing('kimchi', 180, 'g'),
@@ -550,7 +550,7 @@ export const KOREAN_RECIPES = [
     richness: '清淡',
     moodTags: ['下班快手', '清爽無負擔', '微辣過癮', '一個人吃'],
     holidayTags: ['dragon_boat'],
-    imageUrl: '/images/dishes/jp-yoshoku.jpg',
+    imageUrl: '',
     ingredients: [
       ing('soba', 180, 'g'),
       ing('cucumber', 1, '根'),
@@ -582,7 +582,7 @@ export const KOREAN_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['開胃下飯', '聚餐宴客'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-stew.jpg',
+    imageUrl: '',
     ingredients: [
       ing('chicken_bone_in', 500, 'g'),
       ing('potato', 2, '顆'),
@@ -616,7 +616,7 @@ export const KOREAN_RECIPES = [
     richness: '清淡',
     moodTags: ['暖胃湯品', '清爽無負擔', '下班快手'],
     holidayTags: ['spring_festival', 'new_year'],
-    imageUrl: '/images/dishes/jp-miso-soup.jpg',
+    imageUrl: '',
     ingredients: [
       ing('rice_cake', 250, 'g'),
       ing('beef_slices', 120, 'g'),
@@ -648,7 +648,7 @@ export const KOREAN_RECIPES = [
     richness: '清淡',
     moodTags: ['下班快手', '清爽無負擔', '一個人吃'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-soup-side.jpg',
+    imageUrl: '',
     ingredients: [
       ing('bean_sprouts', 250, 'g'),
       ing('garlic', 2, '瓣'),

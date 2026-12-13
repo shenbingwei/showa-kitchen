@@ -49,7 +49,7 @@ export const JAPANESE_RECIPES = [
     richness: '適中',
     moodTags: ['下班快手', '一個人吃', '懷舊古早味'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-donburi-curry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('chicken_thigh', 250, 'g'),
       ing('egg', 3, '顆'),
@@ -83,7 +83,7 @@ export const JAPANESE_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['下班快手', '開胃下飯', '一個人吃'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-grilled-fry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('pork_slices', 280, 'g'),
       ing('onion', 0.5, '顆'),
@@ -147,7 +147,7 @@ export const JAPANESE_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['開胃下飯', '聚餐宴客'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-grilled-fry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('chicken_thigh', 350, 'g'),
       ing('ginger', 15, 'g'),
@@ -181,7 +181,7 @@ export const JAPANESE_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['懷舊古早味', '開胃下飯', '聚餐宴客'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-grilled-fry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('ground_beef', 180, 'g'),
       ing('ground_pork', 120, 'g'),
@@ -283,7 +283,7 @@ export const JAPANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['清爽無負擔', '暖胃湯品', '下班快手'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-soup-side.jpg',
+    imageUrl: '',
     ingredients: [
       ing('egg', 2, '顆'),
       ing('chicken_breast', 60, 'g'),
@@ -315,7 +315,7 @@ export const JAPANESE_RECIPES = [
     richness: '適中',
     moodTags: ['懷舊古早味', '聚餐宴客'],
     holidayTags: ['new_year', 'spring_festival'],
-    imageUrl: '/images/dishes/jp-stew.jpg',
+    imageUrl: '',
     ingredients: [
       ing('chicken_thigh', 300, 'g'),
       ing('carrot', 1, '根'),
@@ -350,7 +350,7 @@ export const JAPANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['下班快手', '清爽無負擔', '一個人吃'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-grilled-fry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('salmon', 260, 'g'),
       ing('daikon', 80, 'g'),
@@ -380,7 +380,7 @@ export const JAPANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['清爽無負擔', '懷舊古早味'],
     holidayTags: ['mid_autumn'],
-    imageUrl: '/images/dishes/jp-donburi-curry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('rice', 2, '杯'),
       ing('salmon', 200, 'g'),
@@ -414,7 +414,7 @@ export const JAPANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['暖胃湯品', '清爽無負擔', '懷舊古早味'],
     holidayTags: ['winter_solstice', 'new_year'],
-    imageUrl: '/images/dishes/jp-hotpot.jpg',
+    imageUrl: '',
     ingredients: [
       ing('daikon', 400, 'g'),
       ing('oden_set', 300, 'g'),
@@ -511,7 +511,7 @@ export const JAPANESE_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['下班快手', '開胃下飯', '一個人吃'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-grilled-fry.jpg',
+    imageUrl: '',
     ingredients: [
       ing('chicken_thigh', 320, 'g'),
       ing('cabbage', 100, 'g'),
@@ -566,11 +566,11 @@ export const JAPANESE_RECIPES = [
   },
   {
     id: 'jp-18',
-    title: '厚切酥脆炸豬排滑蛋丼',
+    title: '厚切酥脆日式炸豬排定食',
     cuisine: '日式',
-    category: '飯麵主食',
-    description: '金黃麵包粉炸豬排切厚條，放入柴魚洋蔥醬汁淋上滑蛋微煮，外微酥內多汁。',
-    cookTime: 28,
+    category: '家常主菜',
+    description: '厚切豬里肌裹上酥香麵包粉炸至金黃，搭配細切高麗菜絲、檸檬與熱白飯，洋食屋人氣定番。',
+    cookTime: 25,
     difficulty: '中等',
     baseServings: 2,
     spiciness: '不辣',
@@ -580,22 +580,21 @@ export const JAPANESE_RECIPES = [
     imageUrl: '/images/dishes/jp-grilled-fry.jpg',
     ingredients: [
       ing('pork_chop', 2, '片'),
-      ing('egg', 3, '顆'),
-      ing('onion', 0.5, '顆'),
+      ing('cabbage', 150, 'g'),
+      ing('lemon', 0.5, '顆'),
+      ing('egg', 1, '顆'),
       ing('flour', 30, 'g'),
       ing('panko', 60, 'g'),
-      ing('rice', 2, '杯'),
     ],
     seasonings: [
-      ing('soy_sauce', 2, '大匙'),
-      ing('mirin', 2, '大匙'),
-      ing('dashi', 1, '小匙'),
+      ing('salt', 0.5, '小匙'),
+      ing('white_pepper', 0.5, '小匙'),
       ing('cooking_oil', 6, '大匙'),
     ],
     steps: [
-      { text: '豬排斷筋拍鬆，依序沾麵粉、1 顆蛋液、麵包粉，半煎炸 5 分鐘至金黃酥脆切條。', timerMinutes: 5 },
-      { text: '平底鍋煮滾 150ml 高湯、醬油、味醂與洋蔥絲 3 分鐘。', timerMinutes: 3 },
-      { text: '擺上炸豬排淋入剩餘 2 顆打散蛋液，加蓋燜 30 秒滑到熱白飯上即可。' },
+      { text: '高麗菜切極細絲泡冰水瀝乾；豬里肌邊緣劃刀斷筋拍鬆，撒少許鹽與胡椒。' },
+      { text: '豬排依序裹上薄麵粉、蛋液與麵包粉，輕壓靜置 3 分鐘讓外衣緊貼。', timerMinutes: 3 },
+      { text: '170°C 半煎炸 5 分鐘至金黃酥脆，靜置 2 分鐘鎖住肉汁後厚切擺盤，佐高麗菜絲與檸檬享用。', timerMinutes: 5 },
     ],
   },
   {
@@ -611,7 +610,7 @@ export const JAPANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['下班快手', '清爽無負擔', '一個人吃'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-soup-side.jpg',
+    imageUrl: '',
     ingredients: [
       ing('clams', 350, 'g'),
       ing('garlic', 2, '瓣'),
@@ -641,7 +640,7 @@ export const JAPANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['下班快手', '清爽無負擔', '一個人吃'],
     holidayTags: ['dragon_boat'],
-    imageUrl: '/images/dishes/jp-soup-side.jpg',
+    imageUrl: '',
     ingredients: [
       ing('tofu', 1, '盒'),
       ing('ginger', 10, 'g'),
@@ -670,7 +669,7 @@ export const JAPANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['下班快手', '清爽無負擔'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-soup-side.jpg',
+    imageUrl: '',
     ingredients: [
       ing('spinach', 250, 'g'),
     ],
@@ -698,7 +697,7 @@ export const JAPANESE_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['週末慢慢燉', '暖胃湯品', '開胃下飯'],
     holidayTags: ['winter_solstice'],
-    imageUrl: '/images/dishes/jp-stew.jpg',
+    imageUrl: '',
     ingredients: [
       ing('beef_chuck', 450, 'g'),
       ing('daikon', 350, 'g'),
@@ -731,7 +730,7 @@ export const JAPANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['清爽無負擔', '懷舊古早味'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-croquette.jpg',
+    imageUrl: '',
     ingredients: [
       ing('potato', 3, '顆'),
       ing('egg', 2, '顆'),
@@ -764,7 +763,7 @@ export const JAPANESE_RECIPES = [
     richness: '適中',
     moodTags: ['下班快手', '一個人吃'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-yoshoku.jpg',
+    imageUrl: '',
     ingredients: [
       ing('udon', 2, '份'),
       ing('pork_slices', 150, 'g'),
@@ -797,7 +796,7 @@ export const JAPANESE_RECIPES = [
     richness: '濃郁下飯',
     moodTags: ['下班快手', '一個人吃'],
     holidayTags: [],
-    imageUrl: '/images/dishes/jp-yoshoku.jpg',
+    imageUrl: '',
     ingredients: [
       ing('spaghetti', 180, 'g'),
       ing('mentaiko', 70, 'g'),
@@ -827,7 +826,7 @@ export const JAPANESE_RECIPES = [
     richness: '清淡',
     moodTags: ['暖胃湯品', '清爽無負擔', '下班快手'],
     holidayTags: ['new_year'],
-    imageUrl: '/images/dishes/jp-miso-soup.jpg',
+    imageUrl: '',
     ingredients: [
       ing('soba', 180, 'g'),
       ing('scallion', 2, '支'),

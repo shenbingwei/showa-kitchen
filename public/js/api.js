@@ -29,6 +29,11 @@ export const api = {
     request(`/api/recipes/${encodeURIComponent(id)}`, { method: 'DELETE' }),
   uploadImage: (dataUrl, filename) =>
     request('/api/upload', { method: 'POST', body: JSON.stringify({ dataUrl, filename }) }),
+  updateRecipeImage: (id, imageUrl) =>
+    request(`/api/recipes/${encodeURIComponent(id)}/image`, {
+      method: 'PUT',
+      body: JSON.stringify({ imageUrl }),
+    }),
   updateFavoriteNote: (id, payload) =>
     request(`/api/recipes/${encodeURIComponent(id)}/favorite-note`, {
       method: 'PUT',
