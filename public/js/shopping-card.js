@@ -20,43 +20,62 @@ function drawShowaPotIcon(ctx, cx, cy, s) {
   ctx.translate(cx, cy);
   ctx.scale(s, s);
 
-  // Wooden lid knob
-  ctx.fillStyle = '#8C5F32';
-  ctx.fillRect(-4, -22, 8, 6);
-  ctx.fillStyle = '#C48F59';
-  ctx.strokeStyle = '#7A4F25';
-  ctx.lineWidth = 2;
-  drawRoundedRect(ctx, -10, -27, 20, 8, 4);
-  ctx.fill();
-  ctx.stroke();
+  // Curved wooden ear handles
+  const drawEar = (dir) => {
+    ctx.beginPath();
+    ctx.moveTo(dir * 25, -2);
+    ctx.bezierCurveTo(dir * 37, -4, dir * 39, 8, dir * 24, 10);
+    ctx.strokeStyle = '#8C6742';
+    ctx.lineWidth = 6.5;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.strokeStyle = '#C69D72';
+    ctx.lineWidth = 3.8;
+    ctx.stroke();
+  };
+  drawEar(-1);
+  drawEar(1);
 
-  // Wooden handles
-  drawRoundedRect(ctx, -34, -5, 12, 9, 4);
-  ctx.fill();
-  ctx.stroke();
-  drawRoundedRect(ctx, 22, -5, 12, 9, 4);
-  ctx.fill();
-  ctx.stroke();
-
-  // Pot body
-  ctx.fillStyle = '#FAF8F3';
-  ctx.strokeStyle = '#1B3046';
-  ctx.lineWidth = 2.4;
-  drawRoundedRect(ctx, -22, -7, 44, 30, 11);
-  ctx.fill();
-  ctx.stroke();
-
-  // Domed lid
+  // Cream-white ceramic pot body with soft rounded bottom
   ctx.beginPath();
-  ctx.ellipse(0, -7, 22, 10, 0, Math.PI, 0);
+  ctx.moveTo(-26, -5);
+  ctx.bezierCurveTo(-26, 15, -21, 24, 0, 24);
+  ctx.bezierCurveTo(21, 24, 26, 15, 26, -5);
   ctx.closePath();
-  ctx.fillStyle = '#FFFFFF';
+  ctx.fillStyle = '#FAF6EE';
   ctx.fill();
+
+  // Wide elliptical domed lid
+  ctx.beginPath();
+  ctx.ellipse(0, -6, 26.5, 11.5, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#FFFDF8';
+  ctx.fill();
+
+  // Single curved deep-indigo seam line
+  ctx.beginPath();
+  ctx.moveTo(-26, -4);
+  ctx.quadraticCurveTo(0, 5.5, 26, -4);
+  ctx.strokeStyle = '#243E59';
+  ctx.lineWidth = 2.6;
+  ctx.lineCap = 'round';
   ctx.stroke();
 
-  // Lid rim
-  drawRoundedRect(ctx, -25, -9, 50, 5, 2.5);
+  // Dark collar & tapered wooden lid knob
+  ctx.beginPath();
+  ctx.ellipse(0, -14.5, 7.2, 2.5, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#59422C';
   ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(-7.2, -21);
+  ctx.quadraticCurveTo(0, -24.5, 7.2, -21);
+  ctx.lineTo(5.6, -15);
+  ctx.quadraticCurveTo(0, -13.2, -5.6, -15);
+  ctx.closePath();
+  ctx.fillStyle = '#C49A6C';
+  ctx.fill();
+  ctx.strokeStyle = '#7E5B37';
+  ctx.lineWidth = 1.4;
   ctx.stroke();
 
   ctx.restore();

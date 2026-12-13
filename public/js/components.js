@@ -7,27 +7,33 @@ export function esc(str) {
     .replace(/'/g, '&#39;');
 }
 
-// 精細向量 SVG：白色復古昭和琺瑯鍋＋溫潤木頭雙側手柄與木頭鍋蓋頭
+// 精細向量 SVG：依參考圖精繪 3/4 柔和弧線白色昭和陶鍋＋木頭弧形雙耳與木頭鍋蓋頭
 export function renderEnamelPotSvg(size = 44) {
+  const width = Math.round(size * 1.24);
   return `
-    <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- Wooden lid knob -->
-      <rect x="29" y="13" width="6" height="6" rx="2" fill="#8C5F32" />
-      <rect x="24" y="9" width="16" height="7" rx="3.5" fill="#C48F59" stroke="#7A4F25" stroke-width="1.6" />
-      <rect x="27" y="10.8" width="10" height="2" rx="1" fill="#DFB484" opacity="0.85" />
-      <!-- Warm wooden left & right loop handles -->
-      <rect x="4.5" y="27.5" width="11" height="7.5" rx="3.75" fill="#C48F59" stroke="#7A4F25" stroke-width="1.6" />
-      <rect x="7.5" y="29.8" width="5" height="3" rx="1.4" fill="#243E59" />
-      <rect x="48.5" y="27.5" width="11" height="7.5" rx="3.75" fill="#C48F59" stroke="#7A4F25" stroke-width="1.6" />
-      <rect x="51.5" y="29.8" width="5" height="3" rx="1.4" fill="#243E59" />
-      <!-- White enamel pot body -->
-      <path d="M14 27H50V44C50 50.0751 45.0751 55 39 55H25C18.9249 55 14 50.0751 14 44V27Z" fill="#FAF8F3" stroke="#1B3046" stroke-width="2" />
-      <path d="M16 45C17 50 21 53 26 53H38C43 53 47 50 48 45H16Z" fill="#E6E0D3" opacity="0.6" />
-      <!-- Gloss highlight on enamel -->
-      <rect x="19" y="32" width="3" height="13" rx="1.5" fill="#FFFFFF" />
-      <!-- Domed white enamel lid -->
-      <path d="M13 26C13 20.4772 19.5 17 32 17C44.5 17 51 20.4772 51 26H13Z" fill="#FFFFFF" stroke="#1B3046" stroke-width="2" />
-      <rect x="11.5" y="24.5" width="41" height="4" rx="2" fill="#FFFFFF" stroke="#1B3046" stroke-width="1.8" />
+    <svg width="${width}" height="${size}" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Warm wooden curved loop ear handles (left & right) -->
+      <path d="M16 30.5C8.5 29 4.5 32.5 5.8 36.8C7 40.8 11.8 42.2 17 42" stroke="#8C6742" stroke-width="5.4" stroke-linecap="round" fill="none" />
+      <path d="M16 30.5C8.5 29 4.5 32.5 5.8 36.8C7 40.8 11.8 42.2 17 42" stroke="#C69D72" stroke-width="3.2" stroke-linecap="round" fill="none" />
+      <path d="M64 30.5C71.5 29 75.5 32.5 74.2 36.8C73 40.8 68.2 42.2 63 42" stroke="#8C6742" stroke-width="5.4" stroke-linecap="round" fill="none" />
+      <path d="M64 30.5C71.5 29 75.5 32.5 74.2 36.8C73 40.8 68.2 42.2 63 42" stroke="#C69D72" stroke-width="3.2" stroke-linecap="round" fill="none" />
+
+      <!-- Soft cream-white ceramic pot body with gentle curved bottom -->
+      <path d="M15 26.5C15 26.5 15.2 44 18.2 49.5C21.6 55.5 29.8 57.5 40 57.5C50.2 57.5 58.4 55.5 61.8 49.5C64.8 44 65 26.5 65 26.5H15Z" fill="#FAF6EE" />
+      <!-- Subtle warm lower curve shading -->
+      <path d="M19.5 49.2C23.5 54.4 31 56.2 40 56.2C49 56.2 56.5 54.4 60.5 49.2C56.2 52.8 48.8 54.2 40 54.2C31.2 54.2 23.8 52.8 19.5 49.2Z" fill="#E8DFCE" />
+
+      <!-- Smooth 3/4 domed lid (wide elliptical dome) -->
+      <path d="M14.5 26.2C14.5 18.2 25.5 14 40 14C54.5 14 65.5 18.2 65.5 26.2C65.5 30.8 54.2 33.8 40 33.8C25.8 33.8 14.5 30.8 14.5 26.2Z" fill="#FFFDF8" />
+      <!-- Crisp single curved deep-indigo seam line between lid & pot body -->
+      <path d="M14.8 27C17.5 31.8 27.6 34.4 40 34.4C52.4 34.4 62.5 31.8 65.2 27" stroke="#243E59" stroke-width="2.2" stroke-linecap="round" fill="none" />
+      <path d="M14.8 26.2C17.5 30.4 27.6 32.8 40 32.8C52.4 32.8 62.5 30.4 65.2 26.2" stroke="#E5DEC9" stroke-width="1" fill="none" />
+
+      <!-- Dark collar shadow under wooden knob -->
+      <ellipse cx="40" cy="18.2" rx="6.8" ry="2.2" fill="#59422C" />
+      <!-- Tapered rounded warm wooden lid knob -->
+      <path d="M33.2 12.2C33.2 9.8 36.2 8.6 40 8.6C43.8 8.6 46.8 9.8 46.8 12.2L45.3 17.5C44.9 18.4 42.8 19 40 19C37.2 19 35.1 18.4 34.7 17.5L33.2 12.2Z" fill="#C49A6C" stroke="#7E5B37" stroke-width="1.2" />
+      <ellipse cx="40" cy="11.2" rx="5.5" ry="1.8" fill="#D8B388" opacity="0.85" />
     </svg>
   `;
 }
